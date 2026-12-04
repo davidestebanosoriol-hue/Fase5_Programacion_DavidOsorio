@@ -4,7 +4,13 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 DIAS = ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes"]
-equipo = []  # Matriz: [Nombre, Lunes, Martes, Miercoles, Jueves, Viernes]
+# Matriz con 4 recursos: [Nombre, Lunes, Martes, Miercoles, Jueves, Viernes]
+equipo = [
+    ["Ana", 8, 8, 8, 8, 8],
+    ["Carlos", 10, 9, 9, 8, 8],
+    ["Laura", 7, 8, 6, 8, 7],
+    ["Pedro", 9, 10, 9, 9, 8],
+]
 
 
 def calcular_jornada(fila):
@@ -14,6 +20,11 @@ def calcular_jornada(fila):
     if total > 40:
         return total, "Sobretiempo"
     return total, "Horario estandar"
+
+
+def mostrar(fila):
+    total, clasificacion = calcular_jornada(fila)
+    tabla.insert("", "end", values=fila + [total, clasificacion], tags=(clasificacion,))
 
 
 def registrar():
@@ -29,8 +40,7 @@ def registrar():
     horas = [int(h) if h.is_integer() else h for h in horas]
     fila = [nombre] + horas
     equipo.append(fila)
-    total, clasificacion = calcular_jornada(fila)
-    tabla.insert("", "end", values=fila + [total, clasificacion], tags=(clasificacion,))
+    mostrar(fila)
     for e in [entrada_nombre] + entradas_dias:
         e.delete(0, tk.END)
 
@@ -78,5 +88,8 @@ for col in columnas:
 tabla.tag_configure("Sobretiempo", background="#f8d7da")
 tabla.tag_configure("Horario estandar", background="#d4edda")
 tabla.pack(padx=15, pady=(0, 15))
+
+for fila in equipo:  # Muestra los 4 recursos iniciales
+    mostrar(fila)
 
 ventana.mainloop()
